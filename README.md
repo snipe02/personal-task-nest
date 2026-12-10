@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Personal Task Nest
+
+crie o projeto node.js+express Api com rotas fucionando perfeitmante front end e banckend  e o banco de dados supabse salvando dados
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://personal-task-nest.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/449ecc28-a5af-4b92-86f5-592a0902a09d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
