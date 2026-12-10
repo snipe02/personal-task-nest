@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use TanStack Start server functions with authenticated middleware for task operations; Express listeners are incompatible with the deployment runtime.
+- Keep task validation in a shared schema and enforce owner access with database RLS; client navigation alone does not secure data.
+- Keep reusable task screens in src/features/tasks and expose each screen through a file route; routes must remain independently addressable.

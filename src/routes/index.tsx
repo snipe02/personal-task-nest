@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ListTodo, CircleCheck, Clock3, TriangleAlert, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Layout, AccountRequired, routeHead } from '@/features/layout';
+export const Route=createFileRoute('/')({head:()=>routeHead('Hoje','Organize suas tarefas diárias, prioridades e lembretes com o Daily Task.'),component:Index});
+function Index(){const stats=[{label:'Total de tarefas',Icon:ListTodo,tone:''},{label:'Concluídas',Icon:CircleCheck,tone:'success'},{label:'Pendentes',Icon:Clock3,tone:'warning'},{label:'Alta prioridade',Icon:TriangleAlert,tone:'danger'}];return <Layout><header className="page-heading"><div><h2>Suas tarefas de hoje</h2><p>Daily Task · Lembrete diário</p></div><Button asChild><Link to="/nova-tarefa"><Plus/>Nova tarefa</Link></Button></header><div className="stats">{stats.map(({label,Icon,tone})=><div key={label} className="stat"><span className={`stat-symbol ${tone}`}><Icon size={23}/></span><div><p>{label}</p><strong>—</strong></div></div>)}</div><section className="task-section"><div className="section-heading"><h3>Tarefas de hoje</h3></div><AccountRequired/></section></Layout>;}

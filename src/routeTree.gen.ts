@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as NovaTarefaRouteImport } from './routes/nova-tarefa'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as EditarTarefaIdRouteImport } from './routes/editar-tarefa.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoricoRoute = HistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NovaTarefaRoute = NovaTarefaRouteImport.update({
+  id: '/nova-tarefa',
+  path: '/nova-tarefa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarTarefaIdRoute = EditarTarefaIdRouteImport.update({
+  id: '/editar-tarefa/$id',
+  path: '/editar-tarefa/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/historico': typeof HistoricoRoute
+  '/nova-tarefa': typeof NovaTarefaRoute
+  '/perfil': typeof PerfilRoute
+  '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/historico': typeof HistoricoRoute
+  '/nova-tarefa': typeof NovaTarefaRoute
+  '/perfil': typeof PerfilRoute
+  '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/historico': typeof HistoricoRoute
+  '/nova-tarefa': typeof NovaTarefaRoute
+  '/perfil': typeof PerfilRoute
+  '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/historico'
+    | '/nova-tarefa'
+    | '/perfil'
+    | '/editar-tarefa/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/historico'
+    | '/nova-tarefa'
+    | '/perfil'
+    | '/editar-tarefa/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/historico'
+    | '/nova-tarefa'
+    | '/perfil'
+    | '/editar-tarefa/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  HistoricoRoute: typeof HistoricoRoute
+  NovaTarefaRoute: typeof NovaTarefaRoute
+  PerfilRoute: typeof PerfilRoute
+  EditarTarefaIdRoute: typeof EditarTarefaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historico': {
+      id: '/historico'
+      path: '/historico'
+      fullPath: '/historico'
+      preLoaderRoute: typeof HistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nova-tarefa': {
+      id: '/nova-tarefa'
+      path: '/nova-tarefa'
+      fullPath: '/nova-tarefa'
+      preLoaderRoute: typeof NovaTarefaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar-tarefa/$id': {
+      id: '/editar-tarefa/$id'
+      path: '/editar-tarefa/$id'
+      fullPath: '/editar-tarefa/$id'
+      preLoaderRoute: typeof EditarTarefaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  HistoricoRoute: HistoricoRoute,
+  NovaTarefaRoute: NovaTarefaRoute,
+  PerfilRoute: PerfilRoute,
+  EditarTarefaIdRoute: EditarTarefaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
