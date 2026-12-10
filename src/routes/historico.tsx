@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Layout, AccountRequired, routeHead } from '@/features/layout';
+import { Layout, AccountGate, routeHead } from '@/features/layout';
+import { TaskListScreen } from '@/features/tasks/screens';
 export const Route=createFileRoute('/historico')({head:()=>routeHead('Histórico de tarefas','Consulte suas tarefas por período.'),component:Page});
-function Page(){return <Layout><header className="page-heading"><h2>Histórico de tarefas</h2></header><AccountRequired/></Layout>;}
+function Page(){return <Layout><AccountGate><TaskListScreen history/></AccountGate></Layout>;}

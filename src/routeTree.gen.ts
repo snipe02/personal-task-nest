@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as HistoricoRouteImport } from './routes/historico'
 import { Route as NovaTarefaRouteImport } from './routes/nova-tarefa'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as EditarTarefaIdRouteImport } from './routes/editar-tarefa.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EditarTarefaIdRoute = EditarTarefaIdRouteImport.update({
   id: '/editar-tarefa/$id',
   path: '/editar-tarefa/$id',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/historico': typeof HistoricoRoute
   '/nova-tarefa': typeof NovaTarefaRoute
   '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/historico': typeof HistoricoRoute
   '/nova-tarefa': typeof NovaTarefaRoute
   '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/historico': typeof HistoricoRoute
   '/nova-tarefa': typeof NovaTarefaRoute
   '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/editar-tarefa/$id': typeof EditarTarefaIdRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/historico'
     | '/nova-tarefa'
     | '/perfil'
+    | '/reset-password'
     | '/editar-tarefa/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/historico'
     | '/nova-tarefa'
     | '/perfil'
+    | '/reset-password'
     | '/editar-tarefa/$id'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/historico'
     | '/nova-tarefa'
     | '/perfil'
+    | '/reset-password'
     | '/editar-tarefa/$id'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   HistoricoRoute: typeof HistoricoRoute
   NovaTarefaRoute: typeof NovaTarefaRoute
   PerfilRoute: typeof PerfilRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   EditarTarefaIdRoute: typeof EditarTarefaIdRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/editar-tarefa/$id': {
       id: '/editar-tarefa/$id'
       path: '/editar-tarefa/$id'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistoricoRoute: HistoricoRoute,
   NovaTarefaRoute: NovaTarefaRoute,
   PerfilRoute: PerfilRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   EditarTarefaIdRoute: EditarTarefaIdRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Layout, AccountRequired, routeHead } from '@/features/layout';
-export const Route=createFileRoute('/perfil')({head:()=>routeHead('Meu perfil','Gerencie sua conta Daily Task.'),component:Page});
-function Page(){return <Layout><header className="page-heading"><h2>Meu perfil</h2></header><AccountRequired/></Layout>;}
+import { Layout, AccountGate, routeHead } from '@/features/layout';
+import { ProfileScreen } from '@/features/auth/profile-screen';
+export const Route=createFileRoute('/perfil')({head:()=>routeHead('Meu perfil','Gerencie seu nome, preferências e senha no Daily Task.'),component:Page});
+function Page(){return <Layout><AccountGate><ProfileScreen/></AccountGate></Layout>;}

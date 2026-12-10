@@ -33,3 +33,6 @@ use the editor.
 - Use TanStack Start server functions with authenticated middleware for task operations; Express listeners are incompatible with the deployment runtime.
 - Keep task validation in a shared schema and enforce owner access with database RLS; client navigation alone does not secure data.
 - Keep reusable task screens in src/features/tasks and expose each screen through a file route; routes must remain independently addressable.
+
+- Own auth state in a single root provider with server-validated user reads; public pages gate private controls inline, and server functions always revalidate the bearer.
+- Create profiles through an auth lifecycle trigger and keep preferences as profile columns; profile queries and writes stay owner-scoped.

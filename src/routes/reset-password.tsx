@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react';
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {toast} from 'sonner';
+import {Button} from '@/components/ui/button';
+import {supabase} from '@/integrations/supabase/client';
+import {Brand,routeHead} from '@/features/layout';
+import {passwordSchema} from '@/features/auth/schemas';
+export const Route=createFileRoute('/reset-password')({head:()=>routeHead('Redefinir senha','Defina uma nova senha para sua conta Daily Task.'),component:ResetPassword});
+function ResetPassword(){const [recovery,setRecovery]=useState(false),[busy,setBusy]=useState(false),[done,setDone]=useState(false);
+ useEffect(()=>{const hash=new URLSearchParams(window.location.hash.slice(1));if(hash.get('type')==='recovery'){void supabase.auth.getUser().then(({data})=>setRecovery(!!data.user));}const {data:{subscription}}=supabase.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setRecovery(true);});return()=>subscription.unsubscribe();},[]);
+ return <main className="auth-page"><section className="auth-box"><Brand/><h2>Redefinir senha</h2>{done?<><p className="feedback">Sua senha foi atualizada.</p><Button className="w-full" asChild><Link to="/">Ir para minhas tarefas</Link></Button></>:recovery?<form onSubmit={async e=>{e.preventDefault();const form=new FormData(e.currentTarget);const result=passwordSchema.safeParse(form.get('senha'));if(!result.success){toast.error(result.error.issues[0]?.message??'Confira sua senha.');return;}if(result.data!==form.get('confirmacao')){toast.error('As senhas não coincidem.');return;}setBusy(true);try{const update=await supabase.auth.updateUser({password:result.data});if(update.error)throw update.error;setDone(true);}catch{toast.error('O link pode ter expirado. Solicite outro link e tente novamente.');}finally{setBusy(false);}}}><div className="field"><label htmlFor="senha">Nova senha</label><input id="senha" name="senha" type="password" autoComplete="new-password" required minLength={6}/></div><div className="field"><label htmlFor="confirmacao">Confirmar nova senha</label><input id="confirmacao" name="confirmacao" type="password" autoComplete="new-password" required minLength={6}/></div><Button className="w-full" type="submit" disabled={busy}>{busy?'Salvando...':'Salvar nova senha'}</Button></form>:<><p className="feedback">Abra o link de recuperação enviado ao seu e-mail para redefinir sua senha.</p><Button variant="outline" className="w-full" asChild><Link to="/auth">Voltar para entrar</Link></Button></>}</section></main>;
+}

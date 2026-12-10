@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          id: string
+          lembretes_ativos: boolean
+          nome: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          lembretes_ativos?: boolean
+          nome?: string
+        }
+        Update: {
+          id?: string
+          lembretes_ativos?: boolean
+          nome?: string
+        }
+        Relationships: []
+      }
       tasks: {
         Row: {
           concluida: boolean
